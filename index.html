@@ -30,7 +30,8 @@
         }
 
         h1,
-        h2 {
+        h2,
+        h3 {
             break-after: avoid;
             page-break-after: avoid;
         }
@@ -50,17 +51,35 @@
 
 <h2>Business and Systems Analyst / Product Manager, Omnishelf (April 2026 to present)</h2>
 
-<p>Omnishelf is a retail accelerator that connects online and offline sales channels to help brands scale with major U.S. and Canadian retailers. A former manager of mine, now a partner at the company, recommended me, and I joined in April 2026 as a project manager for content. I now lead several streams: content, raising the visibility of our listings on marketplaces, and, above all, the order-management platform, which I own. The platform serves many different retailers and sellers, and through it I streamline multichannel order operations and launch customer-facing capabilities.</p>
+<p>Omnishelf is a retail accelerator that connects online and offline sales channels to help brands scale with major U.S. and Canadian retailers. A former manager of mine, now a partner at the company, recommended me, and I joined in April 2026 as a project manager for content. I now lead several streams: content, raising the visibility of our listings on marketplaces, custom marketplace and EDI integrations, and, above all, the order-management platform, which I own. The platform serves many different retailers and sellers, and through it I streamline multichannel order operations and launch customer-facing capabilities.</p>
 
-<p>My responsibilities have included:</p>
+<h3>Custom Marketplace and EDI Integration Bridges</h3>
 <ul>
-    <li>Streamlined and automated order processing across sales channels. Warehouse managers now spend half as much time uploading orders as they did before.</li>
-    <li>Built and deployed custom integrations with AI-assisted coding, saving the company up to $24K per month.</li>
-    <li>Replaced ambiguous order statuses with a unified lifecycle and exception workflows, giving sellers and operations teams clear ownership of stalled orders, cancellations, and replacements.</li>
-    <li>Built a custom Home Depot integration with AI-assisted coding to automate order, shipment, invoice, and inventory exchange, completing EDI certification ahead of production rollout.</li>
-    <li>Identified API and webhook defects and drove fixes through acceptance testing, making inventory, tracking, and order updates more reliable for sellers integrating their own systems.</li>
-    <li>Redesigned seller onboarding around qualification, pricing agreement, and company details, so the team can assess commercial fit before asking sellers to complete extensive paperwork.</li>
-    <li>Moved sellers from emailed order files to self-service platform workflows through personal onboarding and reusable English and Chinese guides, enabling their teams to manage fulfillment independently.</li>
+    <li>Built and deployed custom integration bridges with AI-assisted coding to replace paid middleware, saving the company up to $24K per month and cutting warehouse managers&rsquo; order-upload time in half.</li>
+    <li><strong>Home Depot CommerceHub (Rithum) EDI bridge:</strong> Moved Home Depot order, shipment, and invoicing workflows from EDI certification into unattended production, eliminating manual entry and cutting EDI ship-date rejections to zero via an Eastern-time ship-date holding rule. The bridge polls Rithum SFTP for X12 850 purchase orders, sends 997 acknowledgments, exposes orders to ShipStation as a Custom Store, generates 856 shipment and cancellation notices, sends 810 invoices, and ingests 820 remittances. I also specified a read-only JSON Remittance API (EDI 820) plus return and chargeback reconciliation for the platform engineering team.</li>
+    <li><strong>Walmart DSV supplier bridge:</strong> Built and launched a custom production bridge that eliminated manual Walmart order entry and tracking confirmation across three U.S. ship nodes, launching with 100% tracking accuracy and zero late or errored confirmations. It exports open orders to ShipStation, acknowledges orders, confirms tracking after a 30-minute safety hold and void check, automatically accepts eligible cancellation requests, and routes doubtful cases to Slack alerts.</li>
+    <li><strong>Cloudflare Mirakl bridges (Lowe&rsquo;s US and Best Buy):</strong> Consolidated three separate Railway services into a single Python Cloudflare Worker codebase deployed across three environments, decommissioning Railway and cutting bridge hosting cost to zero. I also closed a Custom Store protocol gap that left cancelled orders stuck in &ldquo;Awaiting Shipment&rdquo;, eliminating manual marketplace cancellation handling across all three accounts with hourly Slack warnings, safety checks, and daily summaries.</li>
+    <li><strong>Integration architecture and public API docs:</strong> Produced code-verified architecture diagrams across all bridges, stores, and native channels, and published the Seller API documentation site on Cloudflare Workers using MkDocs Material (<a href="https://docs.omnishelf.com">docs.omnishelf.com</a>).</li>
+</ul>
+
+<h3>Order Management Platform: Lifecycle, Routing, Inventory, and 3PL</h3>
+<ul>
+    <li><strong>Order lifecycle and exceptions:</strong> Replaced ambiguous order statuses with a unified lifecycle state machine (Pending through Delivered, plus On Hold, Canceled, out-of-stock, and SKU-replacement workflows) and consolidated seller fulfillment onto a single Orders view, verifying transitions and tracking-replacement audit trails across staging and production.</li>
+    <li><strong>Multi-warehouse routing, inventory, and direct WMS integration:</strong> Specified and tested multi-warehouse routing (seller warehouses vs. 3PL fulfillment partner) and supported the production rollout of a direct webhook integration with YSell warehouse software, bypassing ShipStation for direct 3PL dispatch and resolving null parcel ID, unmapped warehouse, and API-key defects. Established weekly production stock-freshness monitoring and specified automated low-stock warnings.</li>
+    <li><strong>Production data audits and revenue reconciliation:</strong> Audited production fulfillment queues against ShipStation and live carrier tracking feeds to separate platform data defects from warehouse and carrier delays. Reconciled platform revenue calculations to the cent against internal sales spreadsheets, isolating multi-line double-counting, sales-tax inclusion, and date-boundary differences.</li>
+</ul>
+
+<h3>Platform APIs, Webhooks, Analytics, and Channel Discovery</h3>
+<ul>
+    <li><strong>Seller OMS APIs and signed webhooks:</strong> Built a custom Cloudflare Worker webhook receiver and sender simulator to verify HMAC signatures, retries, per-event registration, and payload parity with REST endpoints on staging orders, catching a runaway bulk-event defect ahead of seller rollout and driving API and webhook fixes through acceptance testing.</li>
+    <li><strong>Production analytics and operational reporting:</strong> Audited PostHog usability tracking in production (staging/prod separation, user identification, event coverage, and PII masking), built operational adoption dashboards, and tested live Overview and Reports pages against production order data. Built an automated browser acceptance suite for the public website.</li>
+    <li><strong>Channel and schema discovery:</strong> Authored technical discovery and PRDs for automated Temu shipping-label generation via Temu&rsquo;s Buy-Shipping API, per-channel SKU mapping constraints, and automated Slack operational notifications.</li>
+</ul>
+
+<h3>Seller Onboarding, Localization, and Enablement</h3>
+<ul>
+    <li><strong>3-phase seller onboarding:</strong> Redesigned seller onboarding around qualification, pricing agreement, and company details so the team can assess commercial fit before asking for full paperwork, and ran end-to-end production test runs to catch pricing-cap, SKU-collision, and activation defects ahead of live client onboarding.</li>
+    <li><strong>Bilingual guides, Chinese localization QA, and walkthroughs:</strong> Moved sellers from emailed order files to self-service platform workflows through personal onboarding and reusable English and Simplified Chinese operating guides. Led glossary-driven Simplified Chinese localization QA across the seller UI, 20 email templates (204 strings), the website landing page (199 strings), the order status machine (579 keys), and the in-app Help Center (266 keys), and produced short captioned walkthrough screencasts for sellers and investors.</li>
 </ul>
 
 <h2>Independent Product Build, Capchur (June 2026 to present)</h2>
@@ -159,10 +178,10 @@
 <p>I have designed and shipped generative and agentic AI features, including agent roles, orchestration, and fallback logic, and built RAG systems from zero. I build with AI-assisted coding: I write my own skills and harnesses for AI agents and build working web apps and integrations with them.</p>
 
 <h2>Integrations and Platforms:</h2>
-<p>I work API-first: I analyze third-party APIs down to authentication, endpoints, payloads, webhooks, and failure handling, and I write data contracts in JSON Schema. I know the Shopify platform in depth, including the Admin API, Polaris, App Bridge, Web Components, and OAuth. I also know the Klaviyo and Sendlane APIs.</p>
+<p>I work API-first: I analyze third-party APIs down to authentication, endpoints, payloads, webhooks, and failure handling, and I write data contracts in JSON Schema. At Omnishelf I work with X12 EDI (850, 856, 810, 820, 846, and 997 via CommerceHub/Rithum), the Walmart DSV API, the Mirakl Seller API, the ShipStation Custom Store protocol, YSell WMS webhooks, and Cloudflare Workers. I also know the Shopify platform in depth, including the Admin API, Polaris, App Bridge, Web Components, and OAuth, as well as the Klaviyo and Sendlane APIs.</p>
 
 <h2>Tools:</h2>
-<p>My day-to-day analytics and data tools include PostHog, Google Tag Manager, GA4, SQL with PostgreSQL, and Python with Pandas. For commerce and hosting infrastructure I work with Shopify and Dokploy, alongside Stripe logs and AI coding agents.</p>
+<p>My day-to-day analytics and data tools include PostHog, Google Tag Manager, GA4, SQL with PostgreSQL, and Python with Pandas. For commerce, documentation, and hosting infrastructure I work with Shopify, Cloudflare Workers, Dokploy, MkDocs Material, browser test automation, Stripe logs, and AI coding agents.</p>
 
 <h1>Communications Skills</h1>
 
@@ -180,6 +199,8 @@
     <li>EmailMagnet&rsquo;s GenAI SaaS app and its agentic popup builder, with a RAG layer and an AI brand theme engine.</li>
     <li>EmailMagnet&rsquo;s server-side revenue attribution system and 4-tier billing model.</li>
     <li>Omnishelf&rsquo;s customer-facing order-management platform, which I launched and onboarded clients onto.</li>
+    <li>Custom production marketplace and EDI integration bridges at Omnishelf: Home Depot CommerceHub EDI bridge, Walmart DSV supplier bridge, and consolidated Cloudflare Workers Mirakl bridges for Lowe&rsquo;s US and Best Buy.</li>
+    <li>Omnishelf&rsquo;s public Seller API documentation site (<a href="https://docs.omnishelf.com">docs.omnishelf.com</a>) and reusable English and Simplified Chinese seller operating guides.</li>
     <li>An instant installment product for Russian banks, implemented on POS terminals (Visa program, IKRA).</li>
     <li>Lending programs for small businesses at a major state-owned bank, covering an approximately $4B credit portfolio (IKRA).</li>
 </ul>
